@@ -14,9 +14,9 @@
       </div>
       <div class="d-flex flex-wrap gap-3">
         <a href="#ai-overview" style="color:#6B6785; text-decoration:none; font-weight:600; font-size:13.5px">Overview</a>
-        <a href="#ai-demo" style="color:#6B6785; text-decoration:none; font-weight:600; font-size:13.5px">Demo</a>
         <a href="#ai-features" style="color:#6B6785; text-decoration:none; font-weight:600; font-size:13.5px">Features</a>
         <a href="#ai-why" style="color:#6B6785; text-decoration:none; font-weight:600; font-size:13.5px">Why us</a>
+        <a href="#ai-setup" style="color:#6B6785; text-decoration:none; font-weight:600; font-size:13.5px">Setup</a>
         <a href="#ai-faq" style="color:#6B6785; text-decoration:none; font-weight:600; font-size:13.5px">FAQs</a>
         <a href="#ai-releases" style="color:#6B6785; text-decoration:none; font-weight:600; font-size:13.5px">Releases</a>
       </div>
@@ -46,7 +46,7 @@
             Odoo charts and Excel/PDF exports. Ask for a change and review a preview before anything is saved.
           </p>
           <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
-            <a href="#ai-demo" class="btn rounded-pill px-4 py-2" style="background-color:#F2B544; color:#1E1B3A; font-weight:700"><i class="fa fa-play-circle"></i> See it in action</a>
+            <a href="#ai-setup" class="btn rounded-pill px-4 py-2" style="background-color:#F2B544; color:#1E1B3A; font-weight:700"><i class="fa fa-rocket"></i> Get started</a>
             <a href="mailto:info@topchunks.com" class="btn rounded-pill px-4 py-2" style="border:1px solid rgba(0,0,0,0.1); color:#1E1B3A; font-weight:600">Talk to us</a>
             <a href="#ai-features" class="btn rounded-pill px-4 py-2" style="border:1px solid rgba(0,0,0,0.1); color:#1E1B3A; font-weight:600">See features</a>
           </div>
@@ -115,19 +115,6 @@
     </div>
   </div>
 
-  <!-- DEMO -->
-  <div id="ai-demo" class="container py-5" style="max-width:1140px; margin-left:auto; margin-right:auto; padding-left:24px; padding-right:24px; padding-top:40px !important; padding-bottom:68px !important">
-    <div class="text-center mx-auto mb-4" style="max-width:640px">
-      <div style="color:#5B3FB8; font-weight:600; font-size:15px">Watch it in action</div>
-      <h2 style="font-family:Georgia,'Times New Roman',serif; font-weight:700; font-size:30px; line-height:1.18; margin:8px 0 10px">
-        From question to answer in seconds</h2>
-      <p style="color:#5F5B75; font-size:15.5px; line-height:1.7">Ask for a change in plain language, check the preview, click Confirm.</p>
-    </div>
-    <div class="mx-auto" style="max-width:860px; border-radius:16px; overflow:hidden; box-shadow:0 10px 30px rgba(42,31,92,0.18)">
-      <img src="demo_preview.gif" alt="Asking AI Agent for a change, reviewing the preview and clicking Confirm" style="display:block; width:100%; height:auto" loading="lazy">
-    </div>
-  </div>
-
   <!-- FEATURES -->
   <div id="ai-features" class="border-top border-bottom py-5" style="background-color:#EEEAF8; border-top-color:#DDD6F0 !important; border-bottom-color:#DDD6F0 !important; padding-top:72px !important; padding-bottom:72px !important">
     <div class="container" style="max-width:1140px; margin-left:auto; margin-right:auto; padding-left:24px; padding-right:24px">
@@ -141,45 +128,65 @@
       <div class="row gy-4">
 
         <!-- Tables -->
-        <div class="col-md-6">
-          <div class="d-flex flex-column h-100" style="background-color:#FFFFFF; border-radius:12px; padding:30px">
+        <div class="col-12">
+          <div class="row align-items-center gy-4" style="background-color:#FFFFFF; border-radius:12px; padding:30px; margin:0">
+          <div class="col-lg-4">
             <span class="d-inline-flex align-items-center justify-content-center rounded mb-3" style="width:42px; height:42px; background-color:#EEEAF8; color:#5B3FB8; font-size:17px"><i class="fa fa-table"></i></span>
-            <h3 style="font-weight:700; font-size:17px; margin-bottom:8px; color:#1E1B3A">Answers as tables, with totals</h3>
-            <p style="color:#5F5B75; font-size:14px; line-height:1.6; margin:0">Ask "top sales teams" or "overdue invoices"
-              and get a grouped table with totals and a highlight of the key figure. Export to Excel or PDF in one click.</p>
-            <div style="border-radius:12px; border:1px solid #E4E0F0; margin-top:18px; overflow:hidden">
-              <img src="demo_table.gif" alt="Asking for the top sales teams and getting a table" style="display:block; width:100%; height:auto" loading="lazy">
+            <h3 style="font-weight:700; font-size:20px; margin-bottom:10px; color:#1E1B3A">Answers as tables, with totals</h3>
+            <p style="color:#5F5B75; font-size:15px; line-height:1.7; margin:0">Ask "top sales teams" or "overdue invoices" and get a grouped table with totals and a highlight of the key figure. Export to Excel or PDF in one click.</p>
+          </div>
+          <div class="col-lg-8">
+            <div style="border-radius:12px; border:1px solid #E4E0F0; overflow:hidden; box-shadow:0 8px 24px rgba(42,31,92,0.12)">
+              <img src="screenshots/feature_table.png" alt="Asking for the top sales teams and getting a table" style="display:block; width:100%; height:auto" loading="lazy">
             </div>
           </div>
+          </div>
         </div>
-
         <!-- Charts -->
-        <div class="col-md-6">
-          <div class="d-flex flex-column h-100" style="background-color:#FFFFFF; border-radius:12px; padding:30px">
+        <div class="col-12">
+          <div class="row align-items-center gy-4" style="background-color:#FFFFFF; border-radius:12px; padding:30px; margin:0">
+          <div class="col-lg-8">
+            <div style="border-radius:12px; border:1px solid #E4E0F0; overflow:hidden; box-shadow:0 8px 24px rgba(42,31,92,0.12)">
+              <img src="screenshots/feature_chart.png" alt="Asking for a bar chart of the pipeline by stage" style="display:block; width:100%; height:auto" loading="lazy">
+            </div>
+          </div>
+          <div class="col-lg-4">
             <span class="d-inline-flex align-items-center justify-content-center rounded mb-3" style="width:42px; height:42px; background-color:#EEEAF8; color:#5B3FB8; font-size:17px"><i class="fa fa-bar-chart"></i></span>
-            <h3 style="font-weight:700; font-size:17px; margin-bottom:8px; color:#1E1B3A">Native Odoo charts and pivots</h3>
-            <p style="color:#5F5B75; font-size:14px; line-height:1.6; margin:0">Ask for a bar, line or pie chart. You get
-              Odoo's own graph view, so you can switch the measure or chart type and open it in full view.</p>
-            <div style="border-radius:12px; border:1px solid #E4E0F0; margin-top:18px; overflow:hidden">
-              <img src="demo_chart.gif" alt="Asking for a bar chart of the pipeline by stage" style="display:block; width:100%; height:auto" loading="lazy">
-            </div>
+            <h3 style="font-weight:700; font-size:20px; margin-bottom:10px; color:#1E1B3A">Native Odoo charts and pivots</h3>
+            <p style="color:#5F5B75; font-size:15px; line-height:1.7; margin:0">Ask for a bar, line or pie chart. You get Odoo's own graph view, so you can switch the measure or chart type and open it in full view.</p>
+          </div>
           </div>
         </div>
-
         <!-- Preview -->
-        <div class="col-md-6">
-          <div class="d-flex flex-column h-100" style="background-color:#FFFFFF; border-radius:12px; padding:30px">
+        <div class="col-12">
+          <div class="row align-items-center gy-4" style="background-color:#FFFFFF; border-radius:12px; padding:30px; margin:0">
+          <div class="col-lg-4">
             <span class="d-inline-flex align-items-center justify-content-center rounded mb-3" style="width:42px; height:42px; background-color:#EEEAF8; color:#5B3FB8; font-size:17px"><i class="fa fa-check-square-o"></i></span>
-            <h3 style="font-weight:700; font-size:17px; margin-bottom:8px; color:#1E1B3A">Every change is a preview you confirm</h3>
-            <p style="color:#5F5B75; font-size:14px; line-height:1.6; margin:0">Create, update, delete or press a button:
-              the AI prepares a preview with the exact values. Nothing is saved until the user clicks
-              <strong>Confirm</strong>; <strong>Cancel</strong> changes nothing.</p>
-            <div style="border-radius:12px; border:1px solid #E4E0F0; margin-top:18px; overflow:hidden">
-              <img src="screenshots/chat_preview.png" alt="Change preview with Confirm" style="display:block; width:100%; height:auto" loading="lazy">
+            <h3 style="font-weight:700; font-size:20px; margin-bottom:10px; color:#1E1B3A">Every change is a preview you confirm</h3>
+            <p style="color:#5F5B75; font-size:15px; line-height:1.7; margin:0">Create, update, delete or press a button: the AI prepares a preview with the exact values. Nothing is saved until the user clicks <strong>Confirm</strong>; <strong>Cancel</strong> changes nothing.</p>
+          </div>
+          <div class="col-lg-8">
+            <div style="border-radius:12px; border:1px solid #E4E0F0; overflow:hidden; box-shadow:0 8px 24px rgba(42,31,92,0.12)">
+              <img src="screenshots/feature_preview.png" alt="A change preview waiting for Confirm" style="display:block; width:100%; height:auto" loading="lazy">
             </div>
           </div>
+          </div>
         </div>
-
+        <!-- Usage -->
+        <div class="col-12">
+          <div class="row align-items-center gy-4" style="background-color:#FFFFFF; border-radius:12px; padding:30px; margin:0">
+          <div class="col-lg-8">
+            <div style="border-radius:12px; border:1px solid #E4E0F0; overflow:hidden; box-shadow:0 8px 24px rgba(42,31,92,0.12)">
+              <img src="screenshots/feature_dashboard.png" alt="Browsing the usage and cost dashboard" style="display:block; width:100%; height:auto" loading="lazy">
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <span class="d-inline-flex align-items-center justify-content-center rounded mb-3" style="width:42px; height:42px; background-color:#EEEAF8; color:#5B3FB8; font-size:17px"><i class="fa fa-line-chart"></i></span>
+            <h3 style="font-weight:700; font-size:20px; margin-bottom:10px; color:#1E1B3A">Usage and cost dashboard</h3>
+            <p style="color:#5F5B75; font-size:15px; line-height:1.7; margin:0">See tokens, cost, questions and answer time per day, user, model and provider. Filter by period and drill into a usage analysis.</p>
+          </div>
+          </div>
+        </div>
         <!-- Privacy -->
         <div class="col-md-6">
           <div class="d-flex flex-column h-100" style="background-color:#FFFFFF; border-radius:12px; padding:30px">
@@ -195,19 +202,6 @@
             </ul>
             <div style="border-radius:12px; border:1px solid #E4E0F0; margin-top:18px; overflow:hidden">
               <img src="screenshots/settings_privacy.png" alt="Data and privacy settings" style="display:block; width:100%; height:auto" loading="lazy">
-            </div>
-          </div>
-        </div>
-
-        <!-- Usage -->
-        <div class="col-md-6">
-          <div class="d-flex flex-column h-100" style="background-color:#FFFFFF; border-radius:12px; padding:30px">
-            <span class="d-inline-flex align-items-center justify-content-center rounded mb-3" style="width:42px; height:42px; background-color:#EEEAF8; color:#5B3FB8; font-size:17px"><i class="fa fa-line-chart"></i></span>
-            <h3 style="font-weight:700; font-size:17px; margin-bottom:8px; color:#1E1B3A">Usage and cost dashboard</h3>
-            <p style="color:#5F5B75; font-size:14px; line-height:1.6; margin:0">See tokens, cost, questions and answer time
-              per day, user, model and provider. Filter by period and drill into a usage analysis.</p>
-            <div style="border-radius:12px; border:1px solid #E4E0F0; margin-top:18px; overflow:hidden">
-              <img src="demo_dashboard.gif" alt="Browsing the usage and cost dashboard" style="display:block; width:100%; height:auto" loading="lazy">
             </div>
           </div>
         </div>
@@ -274,6 +268,46 @@
     </div>
   </div>
 
+  <!-- SETUP -->
+  <div id="ai-setup" class="container py-5" style="max-width:1140px; margin-left:auto; margin-right:auto; padding-left:24px; padding-right:24px; padding-top:72px !important; padding-bottom:72px !important">
+    <div class="mb-4" style="max-width:560px">
+      <div style="color:#5B3FB8; font-weight:600; font-size:15px">Getting started</div>
+      <h2 style="font-family:Georgia,'Times New Roman',serif; font-weight:700; font-size:30px; line-height:1.18; margin:8px 0 10px">
+        Set up in four steps</h2>
+      <p style="color:#5F5B75; font-size:15.5px; line-height:1.7">AI Agent works on top of the free <strong>MCP Server</strong> app by much. Consulting.</p>
+    </div>
+    <div class="row gy-3">
+      <div class="col-md-6 col-lg-3">
+        <div class="rounded p-4 h-100 border" style="background-color:#FFFFFF; border-color:#E4E0F0 !important">
+          <span style="font-weight:700; font-size:22px; color:#5B3FB8">1</span>
+          <h4 style="font-weight:700; font-size:15.5px; margin:6px 0 7px">Install MCP Server</h4>
+          <p style="font-size:13.5px; color:#5F5B75; margin:0">Get the free <a href="https://apps.odoo.com/apps/modules/19.0/mcp_server" target="_blank" style="color:#5B3FB8; font-weight:600">MCP Server</a> app (<code>mcp_server</code>) from the Odoo Apps Store and put it in your addons folder.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="rounded p-4 h-100 border" style="background-color:#FFFFFF; border-color:#E4E0F0 !important">
+          <span style="font-weight:700; font-size:22px; color:#5B3FB8">2</span>
+          <h4 style="font-weight:700; font-size:15.5px; margin:6px 0 7px">Install AI Agent</h4>
+          <p style="font-size:13.5px; color:#5F5B75; margin:0">Add AI Agent to the same addons folder, update the Apps list and install <strong>AI Agent</strong>. MCP Server is switched on and common models are enabled for you.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="rounded p-4 h-100 border" style="background-color:#FFFFFF; border-color:#E4E0F0 !important">
+          <span style="font-weight:700; font-size:22px; color:#5B3FB8">3</span>
+          <h4 style="font-weight:700; font-size:15.5px; margin:6px 0 7px">Add your AI key</h4>
+          <p style="font-size:13.5px; color:#5F5B75; margin:0">In <strong>AI Agent &gt; Configuration &gt; Settings</strong>, choose OpenAI, Gemini, Claude or OpenRouter, paste your API key and pick a model.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="rounded p-4 h-100 border" style="background-color:#FFFFFF; border-color:#E4E0F0 !important">
+          <span style="font-weight:700; font-size:22px; color:#5B3FB8">4</span>
+          <h4 style="font-weight:700; font-size:15.5px; margin:6px 0 7px">Give users access</h4>
+          <p style="font-size:13.5px; color:#5F5B75; margin:0">In <strong>Settings &gt; Users</strong>, give each user <strong>AI Agent</strong> access. They can start asking from Discuss or the top bar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- FAQ -->
   <div id="ai-faq" class="border-top py-5" style="background-color:#F0EDF7; border-top-color:#DDD6F0 !important; padding-top:72px !important; padding-bottom:72px !important">
     <div class="container" style="max-width:1140px; margin-left:auto; margin-right:auto; padding-left:24px; padding-right:24px">
@@ -335,8 +369,8 @@
           <i class="fa fa-check" style="color:#C98A12; margin-top:4px"></i>
           <div>
             <h4 style="font-weight:700; font-size:16px; margin-bottom:6px">What do I need before installing?</h4>
-            <p style="font-size:14.5px; color:#5F5B75; margin:0">An Odoo 19 database, the <strong>MCP Server</strong> module
-              (<code>mcp_server</code>), which AI Agent depends on, and an API key from one of the supported providers.</p>
+            <p style="font-size:14.5px; color:#5F5B75; margin:0">An Odoo 19 database, the free <strong>MCP Server</strong> app (<code>mcp_server</code>) from the
+              Odoo Apps Store, which AI Agent depends on, and an API key from one of the supported providers.</p>
           </div>
         </div>
 
@@ -377,7 +411,12 @@
           <div style="font-size:12.5px; color:#A79FCF; margin-top:16px">Topchunks Solutions Pvt. Ltd. · Free</div>
         </div>
         <div class="col-md-4 text-md-end">
-          <a href="mailto:info@topchunks.com" class="btn rounded-pill px-4 py-2 mb-2" style="background-color:#F2B544; color:#1E1B3A; font-weight:700">Ask a question</a>
+          <div class="d-inline-block text-center">
+            <a href="mailto:info@topchunks.com" class="btn rounded-pill px-4 py-2 mb-2" style="background-color:#F2B544; color:#1E1B3A; font-weight:700">Ask a question</a>
+            <div>
+              <span href="https://www.topchunks.com" target="_blank" rel="noopener" style="color:#D6D0F0; font-size:13px; text-decoration:underline">topchunks.com</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
