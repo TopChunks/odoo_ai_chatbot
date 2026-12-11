@@ -23,8 +23,12 @@ administrator turns on data sharing.
 """,
     "version": "19.0.1.0.0",
     "category": "Productivity/Discuss",
-    "author": "AI Agent",
+    "author": "Topchunks Solutions Pvt. Ltd.",
+    "website": "https://www.topchunks.com",
+    "support": "info@topchunks.com",
+    "maintainer": "Topchunks Solutions Pvt. Ltd.",
     "license": "LGPL-3",
+    "images": ["static/description/banner.png"],
     "depends": ["base_setup", "web", "mail", "mcp_server"],
     "data": [
         "security/ai_agent_security.xml",
