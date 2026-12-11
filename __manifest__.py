@@ -28,7 +28,7 @@ administrator turns on data sharing.
     "support": "info@topchunks.com",
     "maintainer": "Topchunks Solutions Pvt. Ltd.",
     "license": "LGPL-3",
-    "images": ["static/description/banner.png"],
+    "images": ["static/description/banner.gif"],
     "depends": ["base_setup", "web", "mail", "mcp_server"],
     "data": [
         "security/ai_agent_security.xml",
