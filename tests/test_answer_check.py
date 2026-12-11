@@ -77,6 +77,24 @@ CASES = [
      "the receipt moves to Ready.", "", [TABLE], False,
      "Here are the 5 overdue receipts, so you can plan the week. If the vendor confirms, the receipt moves to Ready."),
     ("no data shown: nothing removed", "I can't see the amounts.", "", [], False, "I can't see the amounts."),
+    # Second-guessing its own search (2026-11-18 runs): the re-explaining sentence goes, caveats about the data stay.
+    ("own wording doubted removed", "There are 13 opportunities closing in November. I called them open opportunities, "
+     "but my search did not filter by status. Some of them may already be won or lost.", "", [TABLE], False,
+     "There are 13 opportunities closing in November. Some of them may already be won or lost."),
+    ("filter not applied removed", "Five open opportunities have no activity planned. I counted as open any active "
+     "opportunity that is not won. I did not apply Odoo's own \"Open Opportunities\" filter, so the list may differ "
+     "slightly from that screen.", "", [TABLE], False,
+     "Five open opportunities have no activity planned. I counted as open any active opportunity that is not won."),
+    ("data caveats kept", "The amounts are in INR and USD and are not converted. I did not convert any amounts from "
+     "euros. The check uses forecasted stock. I took \"design team\" to mean the Design tag, since no department is "
+     "named Design. My search found no moves this week.", "", [TABLE], False,
+     "The amounts are in INR and USD and are not converted. I did not convert any amounts from euros. The check uses "
+     "forecasted stock. I took \"design team\" to mean the Design tag, since no department is named Design. My "
+     "search found no moves this week."),
+    ("honest warning about a wrong basis kept", "That result is based on each record's creation date. If the real "
+     "start dates differ, this list may not be accurate.", "", [TABLE], False,
+     "That result is based on each record's creation date. If the real start dates differ, this list may not be "
+     "accurate."),
     # A record's database ID in the text: the name the user sees in the table instead.
     ("record ID swapped for its name", "It belongs to sales order 76.", "Which order is it from?", [ORDER], False,
      "It belongs to sales order TEST-S00110."),
