@@ -204,6 +204,16 @@ export class AiAgentUsageDashboard extends Component {
             border: { display: false },
             ticks: { color: ink, autoSkip: true, maxRotation: 0 },
         };
+        if (horizontal) {
+            // Long names (e.g. "OpenRouter · NVIDIA: Nemotron ...") overflow the label area and lose
+            // their first letters: show the part after "Provider · " and shorten it on the axis;
+            // the tooltip keeps the full name.
+            categoryAxis.ticks.callback = function (value) {
+                let label = String(this.getLabelForValue(value) ?? "");
+                label = label.includes(" · ") ? label.split(" · ").slice(1).join(" · ") : label;
+                return label.length > 32 ? `${label.slice(0, 31)}…` : label;
+            };
+        }
         return {
             responsive: true,
             maintainAspectRatio: false,
