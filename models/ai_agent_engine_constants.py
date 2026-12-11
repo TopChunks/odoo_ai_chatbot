@@ -374,6 +374,14 @@ MISTAKE = re.compile(r"\s*[^.!?\n]*(?:\b(?:accidentally|by mistake|mistakenly)\b
 SAME_AS_BEFORE = re.compile(r"\s*[^.!?\n]*\bsame\s+(?:ranking|order|list|results?|products|figures|numbers|top \d+)\b"
                             r"[^.!?\n]*\b(?:previous|earlier|above|before|prior|last (?:answer|one|chart|table))\b"
                             r"[^.!?\n]*[.!?]", re.IGNORECASE)
+# Second-guessing its own search after answering: "I called them open opportunities, but my search did not filter by
+# status." / "I did not apply Odoo's own 'Open Opportunities' filter, so the list may differ." The answer and its stated
+# assumption stay; only the sentence that re-explains the search goes. Caveats about the data (currencies, forecast,
+# "may already be won") are not about the search and stay.
+SELF_DOUBT = re.compile(
+    r"\s*[^.!?\n]*(?:\bI (?:called|described|labell?ed|referred to|named) (?:them|these|it|this|the list)\b[^.!?\n]*"
+    r"\bbut\b|\bmy (?:search|filter|query|lookup)\b[^.!?\n]*\b(?:did not|didn't|does not|doesn't|was not|wasn't)\b|"
+    r"\bI did(?: not|n't) (?:apply|use) (?:Odoo's|the|any)\b[^.!?\n]*\bfilter\b)[^.!?\n]*[.!?]", re.IGNORECASE)
 # "I should correct my earlier note: the filter..." when there was no earlier note: only the opening words go.
 CORRECTION = re.compile(r"\b(?:I )?(?:should|must|need to|want to) correct my (?:earlier|previous) \w+[:,.]\s*(\w)",
                         re.IGNORECASE)
@@ -449,6 +457,7 @@ ANSWER_RULES = (
     ("tables are shown below", SHOWN_ABOVE, r"\1\2below", "always"),
     ("no record IDs", RECORD_ID_MENTION, "", "always"),
     ("no talk about its own steps", MISTAKE, "", "data"),
+    ("no second-guessing its own search", SELF_DOUBT, "", "data"),
     ("no correction of a note that never was", CORRECTION, lambda m: m.group(1).upper(), "data"),
     ("no unchecked 'same ranking as before'", SAME_AS_BEFORE, "", "data"),
     ("no 'list is capped' for a complete list", CAPPED, "", "complete"),

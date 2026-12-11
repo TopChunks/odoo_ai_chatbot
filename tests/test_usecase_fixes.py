@@ -7,6 +7,7 @@ import json
 
 from odoo.tests import TransactionCase, tagged
 
+from odoo.addons.mcp_server.controllers import utils as mcp_utils
 from odoo.addons.odoo_ai_agent.hooks import DEFAULT_MODELS, OFFERED_KEY, offer_default_models
 from odoo.addons.odoo_ai_agent.models import ai_agent_formula as formulas
 
@@ -17,6 +18,10 @@ def run(formula, today, **values):
 
 @tagged("post_install", "-at_install")
 class TestUseCaseFixes(TransactionCase):
+
+    def setUp(self):
+        super().setUp()
+        self.patch(mcp_utils, "is_mcp_enabled", lambda: True)  # needs an HTTP request otherwise
 
     def test_yearly_dates(self):
         today = datetime.date(2026, 11, 18)
@@ -40,6 +45,40 @@ class TestUseCaseFixes(TransactionCase):
         self.assertIn("'Invoice'", text)
         self.assertIn("call the same tool again", text)
         self.assertEqual(engine._preview_option_check("res.partner", {"values": {"name": "X"}}), "")
+
+    def test_corrected_preview_replaces_the_earlier_one(self):
+        engine, state = self.env["ai_agent.engine"], {"blocks": []}
+        partner = self.env["res.partner"].create({"name": "TEST-Preview Partner"})
+        update = {"name": "update_record", "raw_schema": {"type": "object"}}
+        engine._tool_propose(update, {"model": "res.partner", "record_id": partner.id,
+                                      "values": {"type": "invoice"}}, state)
+        engine._tool_propose(update, {"model": "res.partner", "record_id": partner.id,
+                                      "values": {"type": "delivery"}}, state)
+        actions = [b for b in state["blocks"] if b["type"] == "action"]
+        self.assertEqual(len(actions), 1, "the corrected preview replaces the first one")
+        self.assertEqual(actions[0]["arguments"]["values"], {"type": "delivery"})
+        # A different change in the same answer (another record) is a second preview, kept.
+        other = self.env["res.partner"].create({"name": "TEST-Preview Other"})
+        engine._tool_propose(update, {"model": "res.partner", "record_id": other.id,
+                                      "values": {"type": "invoice"}}, state)
+        self.assertEqual(len([b for b in state["blocks"] if b["type"] == "action"]), 2)
+
+    def test_cancel_changes_nothing(self):
+        engine, state = self.env["ai_agent.engine"], {"blocks": []}
+        partner = self.env["res.partner"].create({"name": "TEST-Cancel Partner", "type": "contact"})
+        engine._tool_propose({"name": "update_record", "raw_schema": {"type": "object"}},
+                             {"model": "res.partner", "record_id": partner.id, "values": {"type": "invoice"}}, state)
+        channel = self.env["discuss.channel"]._ai_agent_get_or_create_conversation()
+        message = channel.message_post(body="Preview", author_id=channel._ai_agent_partner().id,
+                                       message_type="comment", subtype_xmlid="mail.mt_comment")
+        message.sudo().ai_agent_payload = {"blocks": state["blocks"]}
+        block = engine._ai_agent_execute_action(message, state["blocks"][-1]["id"], False)
+        self.assertEqual(block["status"], "cancelled")
+        self.assertEqual(partner.type, "contact")
+        # A second click after the decision changes nothing either.
+        again = engine._ai_agent_execute_action(message, state["blocks"][-1]["id"], True)
+        self.assertEqual(again["status"], "cancelled")
+        self.assertEqual(partner.type, "contact")
 
     def test_preview_shows_list_commands_by_name(self):
         engine = self.env["ai_agent.engine"]
